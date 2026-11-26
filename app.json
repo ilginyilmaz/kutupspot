@@ -1,27 +1,42 @@
 {
   "expo": {
-    "name": "KutupSpot",
+    "name": "KütüpSpot",
     "slug": "KutupSpot",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      "package": "com.ilginyilmaz.kutupspot",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ilginyilmaz.kutupspot"
     },
     "plugins": [
-      "expo-audio"
-    ]
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Masalardaki QR kodları okutmak için kamera izni gereklidir."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Ortam gürültü seviyesini (desibel) ölçmek için mikrofon izni gereklidir."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9eaf69ff-426e-44db-b49f-7af3ccb53c4a"
+      }
+    }
   }
 }

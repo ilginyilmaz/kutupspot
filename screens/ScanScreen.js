@@ -27,20 +27,40 @@ export default function ScanScreen({ setActiveDeskId, navigation }) {
     const cleanCode = rawCode.trim().toUpperCase();
     if (!cleanCode) return;
 
+    // Web linki veya Expo QR kodu gibi içinde '/' geçen geçersiz QR'ları engelle
+    if (cleanCode.includes('/')) {
+      Alert.alert(
+        'Geçersiz QR Kodu',
+        'Okuttuğunuz kod bir KütüpSpot masa etiketi değil. Lütfen masadaki QR kodu okutun.'
+      );
+      return;
+    }
+
     setLoading(true);
     try {
       const deskRef = doc(db, 'desks', cleanCode);
       const deskSnap = await getDoc(deskRef);
 
       if (!deskSnap.exists()) {
-        Alert.alert('Geçersiz QR', `"${cleanCode}" adında bir masa sistemde kayıtlı değil.`);
+        Alert.alert('Geçersiz QR', `"${cleanCode}" adında bir alan sistemde kayıtlı değil.`);
         setLoading(false);
         return;
       }
 
       const data = deskSnap.data();
-      if (data.status === 'occupied' && data.endTime > Date.now()) {
-        Alert.alert('Masa Dolu', 'Bu masa şu an başka bir öğrenci tarafından kullanılıyor.');
+      const now = Date.now();
+
+      if (data.status === 'occupied' && data.endTime > now) {
+        Alert.alert('Masa Dolu', 'Bu alan şu an başka bir öğrenci tarafından kullanılıyor.');
+        setLoading(false);
+        return;
+      }
+
+      if (data.status === 'break' && data.endTime > now && data.breakEndTime > now) {
+        Alert.alert(
+          'Öğrenci Molada',
+          'Bu masanın sahibi kısa molada. Mola süresi dolana kadar beklenmelidir.'
+        );
         setLoading(false);
         return;
       }
